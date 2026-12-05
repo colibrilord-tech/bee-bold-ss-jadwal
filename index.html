@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TEAM BEE BOLD SS KU 2014 BANDUNG (Est. 2024) - Jadwal Resmi</title>
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Bebas Neue -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +13,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
+        // Konfigurasi tema gelap dengan aksen emas dan biru muda khas klub
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -25,7 +26,7 @@
                         bee: {
                             gold: '#F59E0B',
                             amber: '#D97706',
-                            navy: '#0D1F3C',
+                            navy: '#0F1D33',
                             deep: '#091322',
                             sky: '#7DD3FC',
                             border: '#1B3563'
@@ -36,10 +37,13 @@
         }
     </script>
     <style>
+        /* Kustomisasi scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #091322; }
         ::-webkit-scrollbar-thumb { background: #1B3563; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #7DD3FC; }
+
+        /* Latar belakang bertema biru gelap & aksen titik */
         .honeycomb-navy-bg {
             background-color: #091322;
             background-image:
@@ -48,6 +52,8 @@
                 radial-gradient(rgba(125, 211, 252, 0.12) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 26px 26px;
         }
+
+        /* Gaya cetak resmi */
         @media print {
             body { background: #ffffff !important; color: #000000 !important; }
             .no-print { display: none !important; }
@@ -63,20 +69,20 @@
 </head>
 <body class="honeycomb-navy-bg text-slate-100 min-h-screen flex flex-col antialiased selection:bg-[#F59E0B] selection:text-[#091322]">
 
-    <!-- Toast Notification Container -->
+    <!-- Wadah Notifikasi Toast -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Print-Only Official Header -->
+    <!-- Header Khusus Cetak -->
     <div class="print-only-header hidden border-b-2 border-slate-800 pb-3 mb-4 px-6 pt-4">
         <h1 class="font-sport text-3xl tracking-wider text-slate-900 uppercase">JADWAL PERTANDINGAN TEAM BEE BOLD SS KU 2014 BANDUNG</h1>
-        <p class="text-xs font-semibold text-slate-600">TEAM BEE BOLD SS KU 2014 BANDUNG (Est. 2024) • Official Match Schedule</p>
+        <p class="text-xs font-semibold text-slate-600">Est. 2024 • Jadwal Resmi &amp; Hasil Pertandingan</p>
     </div>
 
-    <!-- Header / Official Brand Bar -->
+    <!-- Header Utama / Identitas Klub -->
     <header class="relative border-b border-[#1B3563] bg-[#091322]/95 backdrop-blur-md sticky top-0 z-30 shadow-lg shadow-black/40 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <!-- Permanent Official Emblem + Club Title -->
+                <!-- Emblem Resmi + Judul Klub -->
                 <div class="flex items-center gap-4">
                     <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 bg-gradient-to-tr from-[#7DD3FC] via-[#F59E0B] to-[#7DD3FC] shadow-lg shadow-[#7DD3FC]/20 flex-shrink-0">
                         <div id="header-logo-container" class="w-full h-full rounded-full bg-[#091322] overflow-hidden flex items-center justify-center"></div>
@@ -91,20 +97,23 @@
                             </span>
                         </div>
                         <h1 class="font-sport text-3xl sm:text-4xl tracking-wider text-white uppercase mt-0.5 leading-none">
-                            TEAM <span class="text-[#F59E0B]">BEE BOLD</span> <span class="text-[#7DD3FC]">SS KU 2014</span> BANDUNG
+                            TEAM <span class="text-[#F59E0B]">BEE BOLD SS</span> <span class="text-[#7DD3FC]">KU 2014</span> BANDUNG
                         </h1>
+                        <p class="text-[11px] sm:text-xs font-semibold text-slate-300 mt-1">
+                            Est. 2024 • Jadwal Resmi &amp; Hasil Pertandingan
+                        </p>
                     </div>
                 </div>
 
-                <!-- Action Buttons (Role-Aware: Guest View-Only vs Admin PIN) -->
+                <!-- Tombol Aksi (Menyesuaikan Mode Tamu vs Mode Admin) -->
                 <div class="flex flex-wrap items-center gap-2 no-print">
-                    <!-- Guest Mode Admin Button -->
-                    <button id="btn-admin-mode" onclick="openPinLoginModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0D1F3C] hover:bg-[#162F5C] text-[#7DD3FC] border border-[#7DD3FC]/45 text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95">
+                    <!-- Tombol Masuk Mode Admin -->
+                    <button id="btn-admin-mode" onclick="openPinLoginModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F1D33] hover:bg-[#162F5C] text-[#7DD3FC] border border-[#7DD3FC]/45 text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95">
                         <i data-lucide="lock" class="w-4 h-4 text-[#F59E0B]"></i>
                         <span>Mode Admin</span>
                     </button>
 
-                    <!-- Admin Active Controls (Hidden in Guest Mode) -->
+                    <!-- Kontrol Khusus Admin Aktif -->
                     <div id="admin-active-controls" class="hidden flex-wrap items-center gap-2">
                         <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 text-xs font-extrabold">
                             <i data-lucide="shield-check" class="w-4 h-4 text-[#F59E0B]"></i>
@@ -114,13 +123,13 @@
                             <i data-lucide="plus-circle" class="w-4 h-4"></i>
                             <span>+ Tambah Jadwal</span>
                         </button>
-                        <button onclick="openChangePinModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#0D1F3C] hover:bg-[#162F5C] text-[#7DD3FC] border border-[#7DD3FC]/40 text-xs font-bold transition-all active:scale-95" title="Ganti PIN Admin">
+                        <button onclick="openChangePinModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#0F1D33] hover:bg-[#162F5C] text-[#7DD3FC] border border-[#7DD3FC]/40 text-xs font-bold transition-all active:scale-95" title="Ganti PIN Admin">
                             <i data-lucide="key-round" class="w-3.5 h-3.5 text-[#F59E0B]"></i>
                             <span>Ubah PIN</span>
                         </button>
-                        <button id="btn-reset-default" onclick="openResetModal()" title="Kembalikan jadwal & skor ke 14 jadwal default" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#091322] hover:bg-rose-950/50 text-slate-300 hover:text-rose-300 border border-[#1B3563] hover:border-rose-500/40 text-xs font-semibold transition-all">
+                        <button onclick="openResetModal()" title="Kembalikan jadwal & skor ke 12 jadwal default" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#091322] hover:bg-rose-950/50 text-slate-300 hover:text-rose-300 border border-[#1B3563] hover:border-rose-500/40 text-xs font-semibold transition-all">
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                            <span>Reset Data Awal</span>
+                            <span>Reset ke 12 Jadwal Default</span>
                         </button>
                         <button onclick="logoutAdminMode()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-bold transition-all active:scale-95" title="Keluar dari Mode Admin">
                             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
@@ -128,12 +137,12 @@
                         </button>
                     </div>
 
-                    <!-- Public Buttons (Always Visible) -->
+                    <!-- Tombol Publik -->
                     <button onclick="copyWhatsAppSchedule()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs sm:text-sm font-semibold transition-all active:scale-95">
                         <i data-lucide="share-2" class="w-4 h-4"></i>
                         <span>Salin Jadwal WA</span>
                     </button>
-                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0D1F3C] hover:bg-[#162F5C] text-slate-200 border border-[#1B3563] text-xs sm:text-sm font-semibold transition-all active:scale-95">
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F1D33] hover:bg-[#162F5C] text-slate-200 border border-[#1B3563] text-xs sm:text-sm font-semibold transition-all active:scale-95">
                         <i data-lucide="printer" class="w-4 h-4 text-[#F59E0B]"></i>
                         <span>Cetak / Print</span>
                     </button>
@@ -142,11 +151,11 @@
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Konten Utama -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
 
-        <!-- Next Match & Live Countdown Banner -->
-        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0D1F3C] via-[#12274D] to-[#0D1F3C] border border-[#7DD3FC]/40 p-5 sm:p-7 shadow-2xl">
+        <!-- Banner Pertandingan Terdekat & Hitung Mundur -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F1D33] via-[#13284A] to-[#0F1D33] border border-[#7DD3FC]/40 p-5 sm:p-7 shadow-2xl">
             <div id="hero-watermark-logo" class="absolute -right-8 -bottom-10 w-56 h-56 opacity-10 pointer-events-none select-none"></div>
             <div class="absolute -left-16 -top-16 w-48 h-48 bg-[#7DD3FC]/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -159,13 +168,13 @@
                             <span>Pertandingan Terdekat (Next Match)</span>
                         </div>
                         <h2 id="next-match-title" class="font-sport text-3xl sm:text-5xl text-white tracking-wider leading-none">
-                            BEE BOLD <span class="text-[#F59E0B] mx-1">VS</span> MH BIRU
+                            BEE BOLD SS <span class="text-[#F59E0B] mx-1">VS</span> MH BIRU
                         </h2>
                         <div id="next-match-meta" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-300"></div>
                     </div>
                 </div>
 
-                <!-- Countdown Timer -->
+                <!-- Hitung Mundur Real-Time -->
                 <div class="flex items-center gap-2.5 sm:gap-3.5 self-start lg:self-center">
                     <div class="bg-[#091322]/90 border border-[#1B3563] rounded-xl px-3.5 py-2.5 text-center min-w-[64px] sm:min-w-[74px] shadow-inner">
                         <div id="cd-days" class="font-sport text-3xl sm:text-4xl text-[#F59E0B] leading-none">00</div>
@@ -187,7 +196,7 @@
             </div>
         </section>
 
-        <!-- Ringkasan Hasil Pertandingan Per Kompetisi (Otomatis Per Liga + Total Keseluruhan) -->
+        <!-- Ringkasan Hasil Per Kompetisi -->
         <section class="space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -196,39 +205,37 @@
                     </div>
                     <div>
                         <h3 class="text-sm sm:text-base font-extrabold text-white tracking-wide">Ringkasan Hasil Per Kompetisi</h3>
-                        <p class="text-[11px] text-slate-400">Klik kartu liga untuk menyaring jadwal • Rekap otomatis per liga &amp; total keseluruhan</p>
+                        <p class="text-[11px] text-slate-400">Klik kartu liga untuk menyaring daftar pertandingan • Rekap otomatis per kompetisi &amp; total keseluruhan</p>
                     </div>
                 </div>
-                <span id="league-summary-badge" class="text-[11px] font-bold text-[#7DD3FC] bg-[#0D1F3C] border border-[#1B3563] px-3 py-1 rounded-full">
-                    2 Kompetisi • 14 Total Laga
+                <span id="league-summary-badge" class="text-[11px] font-bold text-[#7DD3FC] bg-[#0F1D33] border border-[#1B3563] px-3 py-1 rounded-full">
+                    2 Kompetisi • 12 Total Laga
                 </span>
             </div>
 
-            <!-- Dynamic League Breakdown Cards Grid -->
             <div id="league-summary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- Controls: Admin Add Match (Admin Only), Dynamic League Filters, Search & View Toggle -->
-        <section class="bg-[#0D1F3C]/90 border border-[#1B3563] rounded-2xl p-4 space-y-4 no-print">
+        <!-- Panel Filter, Pencarian & Mode Tampilan -->
+        <section class="bg-[#0F1D33]/90 border border-[#1B3563] rounded-2xl p-4 space-y-4 no-print">
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-                <!-- Left: Add Match (Admin Only) + Filter Pills -->
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="btn-toolbar-add-match" onclick="openAddMatchModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#7DD3FC] hover:brightness-105 text-[#091322] text-xs font-extrabold shadow-md transition-all active:scale-95">
                         <i data-lucide="calendar-plus" class="w-4 h-4"></i>
                         <span>+ Tambah Jadwal</span>
                     </button>
 
-                    <!-- Dynamic League Filter Buttons -->
+                    <!-- Filter Kompetisi Dinamis -->
                     <div id="league-filter-pills" class="inline-flex flex-wrap p-1 bg-[#091322] rounded-xl border border-[#1B3563]"></div>
 
-                    <!-- Venue Filter -->
+                    <!-- Filter Venue Home / Away -->
                     <div class="inline-flex p-1 bg-[#091322] rounded-xl border border-[#1B3563]">
                         <button onclick="setFilter('venue', 'ALL')" data-filter-venue="ALL" class="filter-venue-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#1B3563] text-[#7DD3FC]">Semua Laga</button>
                         <button onclick="setFilter('venue', 'HOME')" data-filter-venue="HOME" class="filter-venue-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white">Home</button>
                         <button onclick="setFilter('venue', 'AWAY')" data-filter-venue="AWAY" class="filter-venue-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white">Away</button>
                     </div>
 
-                    <!-- Status Filter -->
+                    <!-- Filter Status Laga -->
                     <select id="status-filter" onchange="setFilter('status', this.value)" class="bg-[#091322] border border-[#1B3563] text-slate-200 text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-[#7DD3FC]">
                         <option value="ALL">Status: Semua</option>
                         <option value="UPCOMING">Akan Datang (Belum Mulai)</option>
@@ -236,7 +243,7 @@
                     </select>
                 </div>
 
-                <!-- Right: Search & View Switcher -->
+                <!-- Pencarian & Switcher Kartu/Tabel -->
                 <div class="flex items-center gap-2.5">
                     <div class="relative flex-grow sm:w-60">
                         <i data-lucide="search" class="w-4 h-4 text-[#7DD3FC] absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -244,10 +251,10 @@
                     </div>
 
                     <div class="inline-flex p-1 bg-[#091322] rounded-xl border border-[#1B3563] shrink-0">
-                        <button id="btn-view-card" onclick="switchView('card')" title="Mode Kartu Modern" class="p-2 rounded-lg bg-[#F59E0B] text-[#091322] transition-all">
+                        <button id="btn-view-card" onclick="switchView('card')" title="Mode Kartu (Card View)" class="p-2 rounded-lg bg-[#F59E0B] text-[#091322] transition-all">
                             <i data-lucide="layout-grid" class="w-4 h-4"></i>
                         </button>
-                        <button id="btn-view-table" onclick="switchView('table')" title="Mode Tabel Resmi" class="p-2 rounded-lg text-slate-400 hover:text-white transition-all">
+                        <button id="btn-view-table" onclick="switchView('table')" title="Mode Tabel (Table View)" class="p-2 rounded-lg text-slate-400 hover:text-white transition-all">
                             <i data-lucide="table-2" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -257,23 +264,23 @@
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-2 border-t border-[#1B3563]/80">
                 <span class="flex items-center gap-1.5">
                     <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-[#7DD3FC]"></i>
-                    Seluruh jadwal otomatis diurutkan secara kronologis berdasarkan <strong class="text-[#F59E0B]">Tanggal &amp; Jam Kick-off</strong>.
+                    Seluruh jadwal otomatis diurutkan secara kronologis berdasarkan <strong class="text-[#F59E0B]">Tanggal &amp; Jam Kick-off</strong> (terlama ke terbaru).
                 </span>
-                <span id="showing-count" class="font-semibold text-[#7DD3FC]">Menampilkan 14 dari 14 pertandingan</span>
+                <span id="showing-count" class="font-semibold text-[#7DD3FC]">Menampilkan 12 dari 12 pertandingan</span>
             </div>
         </section>
 
-        <!-- Matches Container (Card View) -->
+        <!-- Tampilan Kartu Jadwal -->
         <section id="matches-card-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
 
-        <!-- Matches Container (Table View) -->
-        <section id="matches-table-view" class="hidden bg-[#0D1F3C]/95 border border-[#1B3563] rounded-2xl overflow-hidden shadow-2xl">
+        <!-- Tampilan Tabel Jadwal -->
+        <section id="matches-table-view" class="hidden bg-[#0F1D33]/95 border border-[#1B3563] rounded-2xl overflow-hidden shadow-2xl">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B] text-[#091322] text-xs font-extrabold uppercase tracking-wider">
                             <th class="py-3.5 px-4 text-center">No</th>
-                            <th class="py-3.5 px-4">Liga</th>
+                            <th class="py-3.5 px-4">Kompetisi</th>
                             <th class="py-3.5 px-4">Hari / Tanggal</th>
                             <th class="py-3.5 px-4 text-center">NP</th>
                             <th class="py-3.5 px-4 text-center">Waktu</th>
@@ -289,8 +296,8 @@
             </div>
         </section>
 
-        <!-- Empty State -->
-        <div id="empty-state" class="hidden text-center py-12 bg-[#0D1F3C]/60 border border-[#1B3563] rounded-2xl">
+        <!-- Keadaan Kosong -->
+        <div id="empty-state" class="hidden text-center py-12 bg-[#0F1D33]/60 border border-[#1B3563] rounded-2xl">
             <i data-lucide="calendar-x" class="w-12 h-12 text-[#7DD3FC]/60 mx-auto mb-3"></i>
             <h3 class="text-base font-bold text-white">Tidak ada pertandingan ditemukan</h3>
             <p class="text-xs text-slate-400 mt-1">Coba ubah filter liga, status, atau kata kunci pencarian Anda.</p>
@@ -305,13 +312,13 @@
                 <div id="footer-logo-box" class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0"></div>
                 <span>© 2024–2027 <strong class="text-white">TEAM BEE BOLD SS KU 2014 BANDUNG (Est. 2024)</strong></span>
             </div>
-            <span>Disusun untuk Ofisial, Pelatih, Pemain &amp; Keluarga Besar Bee Bold SS KU 2014</span>
+            <span>Disusun untuk Ofisial, Pelatih, Pemain &amp; Keluarga Besar BEE BOLD SS KU 2014</span>
         </div>
     </footer>
 
-    <!-- Modal Login Mode Admin (Tanpa teks petunjuk PIN default) -->
+    <!-- Modal Login Mode Admin (Tanpa petunjuk PIN default) -->
     <div id="pin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040914]/85 backdrop-blur-sm">
-        <div class="bg-[#0D1F3C] border border-[#7DD3FC]/50 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-5">
+        <div class="bg-[#0F1D33] border border-[#7DD3FC]/50 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-5">
             <div class="flex items-center justify-between border-b border-[#1B3563] pb-3">
                 <div class="flex items-center gap-2.5">
                     <div class="p-2 rounded-xl bg-[#F59E0B]/15 border border-[#F59E0B]/35 text-[#F59E0B]">
@@ -348,7 +355,7 @@
 
     <!-- Modal Ubah PIN Admin -->
     <div id="change-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040914]/85 backdrop-blur-sm">
-        <div class="bg-[#0D1F3C] border border-[#7DD3FC]/50 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-5">
+        <div class="bg-[#0F1D33] border border-[#7DD3FC]/50 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-5">
             <div class="flex items-center justify-between border-b border-[#1B3563] pb-3">
                 <div class="flex items-center gap-2.5">
                     <div class="p-2 rounded-xl bg-[#7DD3FC]/15 border border-[#7DD3FC]/35 text-[#7DD3FC]">
@@ -391,9 +398,9 @@
         </div>
     </div>
 
-    <!-- Modal 1: Tambah Jadwal Baru (Admin Only, dengan opsi ketik nama liga baru, tanpa opsi TBD) -->
+    <!-- Modal Tambah Jadwal Baru -->
     <div id="add-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040914]/85 backdrop-blur-sm">
-        <div class="bg-[#0D1F3C] border border-[#7DD3FC]/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
+        <div class="bg-[#0F1D33] border border-[#7DD3FC]/50 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-[#1B3563] pb-3">
                 <div>
                     <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#7DD3FC]/15 text-[#7DD3FC] border border-[#7DD3FC]/35">
@@ -409,9 +416,9 @@
             <form id="add-match-form" onsubmit="saveNewMatch(event)" class="space-y-4 text-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                        <label for="new-league-select" class="text-slate-300 font-semibold block mb-1.5">Pilihan Liga / Kompetisi *</label>
+                        <label for="new-league-select" class="text-slate-300 font-semibold block mb-1.5">Pilihan Kompetisi *</label>
                         <select id="new-league-select" onchange="toggleCustomLeagueInput()" required class="w-full bg-[#091322] border border-[#1B3563] focus:border-[#F59E0B] rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none">
-                            <option value="Liga Transisi">Liga Transisi</option>
+                            <option value="Transisi">Transisi</option>
                             <option value="Forsmi">Forsmi</option>
                             <option value="Uji Coba">Uji Coba</option>
                             <option value="Turnamen">Turnamen</option>
@@ -419,14 +426,13 @@
                         </select>
                     </div>
                     <div>
-                        <label for="new-np" class="text-slate-300 font-semibold block mb-1.5">Nomor Pertandingan / NP</label>
+                        <label for="new-np" class="text-slate-300 font-semibold block mb-1.5">Nomor Pertandingan / NP (Opsional)</label>
                         <input type="text" id="new-np" placeholder="Contoh: 52" class="w-full bg-[#091322] border border-[#1B3563] focus:border-[#7DD3FC] rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none">
                     </div>
                 </div>
 
-                <!-- Input Nama Liga Baru -->
                 <div id="custom-league-wrapper" class="hidden">
-                    <label for="new-custom-league" class="text-[#7DD3FC] font-semibold block mb-1.5">Nama Liga / Turnamen Baru *</label>
+                    <label for="new-custom-league" class="text-[#7DD3FC] font-semibold block mb-1.5">Nama Liga / Kompetisi Baru *</label>
                     <input type="text" id="new-custom-league" placeholder="Contoh: Piala Walikota Bandung" class="w-full bg-[#091322] border border-[#7DD3FC]/60 focus:border-[#F59E0B] rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none">
                 </div>
 
@@ -443,16 +449,33 @@
                 </div>
 
                 <div>
-                    <label for="new-venue-status" class="text-slate-300 font-semibold block mb-1.5">Posisi BEE BOLD *</label>
+                    <label for="new-venue-status" class="text-slate-300 font-semibold block mb-1.5">Posisi BEE BOLD SS *</label>
                     <select id="new-venue-status" required class="w-full bg-[#091322] border border-[#1B3563] focus:border-[#F59E0B] rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none">
-                        <option value="HOME">Home (BEE BOLD sebagai Tuan Rumah)</option>
-                        <option value="AWAY">Away (BEE BOLD sebagai Tim Tamu)</option>
+                        <option value="HOME">Home (BEE BOLD SS sebagai Tuan Rumah)</option>
+                        <option value="AWAY">Away (BEE BOLD SS sebagai Tim Tamu)</option>
                     </select>
                 </div>
 
                 <div>
                     <label for="new-opponent" class="text-slate-300 font-semibold block mb-1.5">Nama Tim Lawan *</label>
                     <input type="text" id="new-opponent" required placeholder="Contoh: PERSIB ACADEMY BANDUNG" class="w-full bg-[#091322] border border-[#1B3563] focus:border-[#7DD3FC] rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none">
+                </div>
+
+                <div class="bg-[#091322] border border-[#1B3563] rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-300 font-semibold">Skor Awal (Opsional)</span>
+                        <span class="text-[10px] text-slate-400">Kosongkan jika belum bertanding</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="new-home-score" class="text-[11px] text-[#7DD3FC] font-semibold block mb-1">Skor Home</label>
+                            <input type="number" id="new-home-score" min="0" max="99" placeholder="-" class="w-full bg-[#0F1D33] border border-[#1B3563] focus:border-[#F59E0B] rounded-lg px-3 py-2 text-center font-sport text-xl text-[#F59E0B] focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="new-away-score" class="text-[11px] text-[#7DD3FC] font-semibold block mb-1">Skor Away</label>
+                            <input type="number" id="new-away-score" min="0" max="99" placeholder="-" class="w-full bg-[#0F1D33] border border-[#1B3563] focus:border-[#F59E0B] rounded-lg px-3 py-2 text-center font-sport text-xl text-[#F59E0B] focus:outline-none">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#1B3563]">
@@ -467,12 +490,12 @@
         </div>
     </div>
 
-    <!-- Modal 2: Input / Edit Skor (Admin Only) -->
+    <!-- Modal Input / Edit Skor -->
     <div id="score-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040914]/85 backdrop-blur-sm">
-        <div class="bg-[#0D1F3C] border border-[#7DD3FC]/40 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
+        <div class="bg-[#0F1D33] border border-[#7DD3FC]/40 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div class="flex items-center justify-between border-b border-[#1B3563] pb-3">
                 <div>
-                    <span id="modal-league-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#F59E0B]/20 text-[#F59E0B]">Liga Transisi</span>
+                    <span id="modal-league-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#F59E0B]/20 text-[#F59E0B]">Transisi</span>
                     <h3 class="text-lg font-bold text-white mt-1">Input / Edit Skor Pertandingan</h3>
                 </div>
                 <button type="button" onclick="closeScoreModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1B3563]">
@@ -486,8 +509,8 @@
                 <input type="hidden" id="modal-match-id">
                 <div class="grid grid-cols-11 items-center gap-2 bg-[#091322] p-4 rounded-xl border border-[#1B3563]">
                     <div class="col-span-4 text-center space-y-2">
-                        <div id="modal-home-name" class="text-xs sm:text-sm font-extrabold text-white line-clamp-2 min-h-[2.5rem] flex items-center justify-center">BEE BOLD</div>
-                        <input type="number" id="modal-home-score" min="0" max="99" placeholder="-" class="w-16 h-14 mx-auto block text-center font-sport text-4xl bg-[#0D1F3C] border border-[#1B3563] focus:border-[#F59E0B] rounded-xl text-[#F59E0B] focus:outline-none">
+                        <div id="modal-home-name" class="text-xs sm:text-sm font-extrabold text-white line-clamp-2 min-h-[2.5rem] flex items-center justify-center">BEE BOLD SS</div>
+                        <input type="number" id="modal-home-score" min="0" max="99" placeholder="-" class="w-16 h-14 mx-auto block text-center font-sport text-4xl bg-[#0F1D33] border border-[#1B3563] focus:border-[#F59E0B] rounded-xl text-[#F59E0B] focus:outline-none">
                     </div>
 
                     <div class="col-span-3 text-center">
@@ -496,7 +519,7 @@
 
                     <div class="col-span-4 text-center space-y-2">
                         <div id="modal-away-name" class="text-xs sm:text-sm font-extrabold text-white line-clamp-2 min-h-[2.5rem] flex items-center justify-center">MH BIRU</div>
-                        <input type="number" id="modal-away-score" min="0" max="99" placeholder="-" class="w-16 h-14 mx-auto block text-center font-sport text-4xl bg-[#0D1F3C] border border-[#1B3563] focus:border-[#F59E0B] rounded-xl text-[#F59E0B] focus:outline-none">
+                        <input type="number" id="modal-away-score" min="0" max="99" placeholder="-" class="w-16 h-14 mx-auto block text-center font-sport text-4xl bg-[#0F1D33] border border-[#1B3563] focus:border-[#F59E0B] rounded-xl text-[#F59E0B] focus:outline-none">
                     </div>
                 </div>
 
@@ -517,37 +540,37 @@
         </div>
     </div>
 
-    <!-- Modal 3: Konfirmasi Hapus Jadwal Tambahan (Admin Only) -->
+    <!-- Modal Konfirmasi Hapus Jadwal -->
     <div id="delete-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040914]/85 backdrop-blur-sm">
-        <div class="bg-[#0D1F3C] border border-rose-500/40 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+        <div class="bg-[#0F1D33] border border-rose-500/40 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center gap-3 text-rose-400">
                 <div class="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30">
                     <i data-lucide="trash-2" class="w-6 h-6"></i>
                 </div>
-                <h3 class="text-base font-bold text-white">Hapus Jadwal Tambahan?</h3>
+                <h3 class="text-base font-bold text-white">Hapus Jadwal Pertandingan?</h3>
             </div>
             <p id="delete-match-text" class="text-xs text-slate-300 leading-relaxed">
-                Jadwal tambahan ini akan dihapus permanen dari daftar pertandingan.
+                Jadwal ini akan dihapus permanen dari daftar pertandingan.
             </p>
             <input type="hidden" id="delete-match-id">
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" onclick="closeDeleteMatchModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-200 bg-[#1B3563] hover:bg-[#244682]">Batal</button>
-                <button type="button" onclick="confirmDeleteCustomMatch()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-500">Ya, Hapus</button>
+                <button type="button" onclick="confirmDeleteMatch()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-500">Ya, Hapus</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal 4: Konfirmasi Reset ke 14 Jadwal Default (Admin Only) -->
+    <!-- Modal Konfirmasi Reset ke 12 Jadwal Default -->
     <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040914]/85 backdrop-blur-sm">
-        <div class="bg-[#0D1F3C] border border-[#1B3563] rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+        <div class="bg-[#0F1D33] border border-[#1B3563] rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center gap-3 text-rose-400">
                 <div class="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30">
                     <i data-lucide="alert-triangle" class="w-6 h-6"></i>
                 </div>
-                <h3 class="text-base font-bold text-white">Reset ke 14 Jadwal Default?</h3>
+                <h3 class="text-base font-bold text-white">Reset ke 12 Jadwal Default?</h3>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">
-                Semua skor yang diinput serta jadwal tambahan akan dihapus, dan daftar dikembalikan ke 14 jadwal resmi awal.
+                Semua perubahan skor, jadwal tambahan, maupun jadwal yang dihapus akan dikembalikan ke 12 jadwal resmi awal.
             </p>
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-200 bg-[#1B3563] hover:bg-[#244682]">Batal</button>
@@ -557,7 +580,30 @@
     </div>
 
     <script>
-        // 14 Jadwal Resmi Terurut Kronologis untuk TEAM BEE BOLD SS KU 2014 BANDUNG (Est. 2024)
+        /**
+         * Menyeragamkan nama tim klub menjadi "BEE BOLD SS" agar konsisten di seluruh tampilan,
+         * rekap skor, dan salinan WhatsApp.
+         */
+        function normalizeTeamName(name) {
+            if (!name) return '';
+            const trimmed = String(name).trim();
+            const compactUpper = trimmed.replace(/\s+/g, '').toUpperCase();
+            if (
+                compactUpper === 'BEEBOLDSS' ||
+                compactUpper === 'BEEBOLD' ||
+                compactUpper === 'TEAMBEEBOLDSS' ||
+                compactUpper === 'TEAMBEEBOLD'
+            ) {
+                return 'BEE BOLD SS';
+            }
+            return trimmed;
+        }
+
+        function isBeeBoldTeam(name) {
+            return normalizeTeamName(name) === 'BEE BOLD SS';
+        }
+
+        // 12 Jadwal Resmi Terurut Kronologis (5 Forsmi Selesai + 7 Jadwal Mendatang)
         const INITIAL_MATCHES = [
             {
                 id: 1,
@@ -566,7 +612,7 @@
                 isoDate: "2026-10-04",
                 np: "2",
                 time: "09:00",
-                home: "BEE BOLD",
+                home: "BEE BOLD SS",
                 away: "PSCP",
                 homeScore: 7,
                 awayScore: 0,
@@ -580,7 +626,7 @@
                 np: "10",
                 time: "09:00",
                 home: "SILIWANGI",
-                away: "BEE BOLD",
+                away: "BEE BOLD SS",
                 homeScore: 0,
                 awayScore: 4,
                 isCustom: false
@@ -592,7 +638,7 @@
                 isoDate: "2026-11-01",
                 np: "23",
                 time: "14:30",
-                home: "BEE BOLD",
+                home: "BEE BOLD SS",
                 away: "DJANUR KARTABRAJA",
                 homeScore: 1,
                 awayScore: 0,
@@ -606,7 +652,7 @@
                 np: "31",
                 time: "14:30",
                 home: "NAYAKA",
-                away: "BEE BOLD",
+                away: "BEE BOLD SS",
                 homeScore: 0,
                 awayScore: 2,
                 isCustom: false
@@ -618,7 +664,7 @@
                 isoDate: "2026-11-29",
                 np: "40",
                 time: "15:30",
-                home: "BEE BOLD",
+                home: "BEE BOLD SS",
                 away: "JATIRA BANDUNG SOCCER",
                 homeScore: 7,
                 awayScore: 0,
@@ -626,12 +672,12 @@
             },
             {
                 id: 6,
-                league: "Liga Transisi",
+                league: "Transisi",
                 dayDate: "Sabtu, 5 Desember 2026",
                 isoDate: "2026-12-05",
                 np: "1",
                 time: "10:00",
-                home: "BEE BOLD",
+                home: "BEE BOLD SS",
                 away: "MH BIRU",
                 homeScore: null,
                 awayScore: null,
@@ -639,12 +685,12 @@
             },
             {
                 id: 7,
-                league: "Liga Transisi",
+                league: "Transisi",
                 dayDate: "Sabtu, 12 Desember 2026",
                 isoDate: "2026-12-12",
                 np: "8",
                 time: "11:00",
-                home: "BEE BOLD",
+                home: "BEE BOLD SS",
                 away: "NUSARAYA",
                 homeScore: null,
                 awayScore: null,
@@ -658,20 +704,20 @@
                 np: "44",
                 time: "11:00",
                 home: "CAPELLA LEMBANG",
-                away: "BEE BOLD",
+                away: "BEE BOLD SS",
                 homeScore: null,
                 awayScore: null,
                 isCustom: false
             },
             {
                 id: 9,
-                league: "Liga Transisi",
+                league: "Transisi",
                 dayDate: "Sabtu, 26 Desember 2026",
                 isoDate: "2026-12-26",
                 np: "15",
                 time: "12:00",
                 home: "APC",
-                away: "BEE BOLD",
+                away: "BEE BOLD SS",
                 homeScore: null,
                 awayScore: null,
                 isCustom: false
@@ -683,7 +729,7 @@
                 isoDate: "2026-12-27",
                 np: "50",
                 time: "09:00",
-                home: "BEE BOLD",
+                home: "BEE BOLD SS",
                 away: "APC MAUNG NGORA",
                 homeScore: null,
                 awayScore: null,
@@ -691,61 +737,36 @@
             },
             {
                 id: 11,
-                league: "Liga Transisi",
+                league: "Transisi",
                 dayDate: "Sabtu, 2 Januari 2027",
                 isoDate: "2027-01-02",
                 np: "22",
                 time: "13:00",
                 home: "SASWCO FC",
-                away: "BEE BOLD",
+                away: "BEE BOLD SS",
                 homeScore: null,
                 awayScore: null,
                 isCustom: false
             },
             {
                 id: 12,
-                league: "Liga Transisi",
+                league: "Transisi",
                 dayDate: "Sabtu, 9 Januari 2027",
                 isoDate: "2027-01-09",
                 np: "25",
                 time: "10:00",
                 home: "BINA PAKUAN",
-                away: "BEE BOLD",
-                homeScore: null,
-                awayScore: null,
-                isCustom: false
-            },
-            {
-                id: 13,
-                league: "Liga Transisi",
-                dayDate: "Sabtu, 16 Januari 2027",
-                isoDate: "2027-01-16",
-                np: "30",
-                time: "09:00",
-                home: "BEE BOLD",
-                away: "UNI BANDUNG",
-                homeScore: null,
-                awayScore: null,
-                isCustom: false
-            },
-            {
-                id: 14,
-                league: "Liga Transisi",
-                dayDate: "Sabtu, 23 Januari 2027",
-                isoDate: "2027-01-23",
-                np: "35",
-                time: "11:00",
-                home: "RICKY YAKOBI",
-                away: "BEE BOLD",
+                away: "BEE BOLD SS",
                 homeScore: null,
                 awayScore: null,
                 isCustom: false
             }
         ];
 
-        const STORAGE_KEY = 'bee_bold_ss_ku2014_pin_v2';
+        // Kunci penyimpanan data, PIN Admin, dan sesi tab
+        const STORAGE_KEY = 'bee_bold_ss_ku2014_pin_v13';
         const ADMIN_PIN_STORAGE_KEY = 'bee_bold_ss_ku2014_admin_pin';
-        const ADMIN_SESSION_KEY = 'bee_bold_ss_ku2014_admin_session_v1';
+        const ADMIN_SESSION_KEY = 'bee_bold_ss_ku2014_admin_session_v13';
         const DEFAULT_ADMIN_PIN = '2024';
 
         let matches = [];
@@ -758,7 +779,7 @@
             search: ''
         };
 
-        // Admin PIN & Session Helpers
+        // Manajemen PIN & Sesi Admin
         function getStoredAdminPin() {
             try {
                 const pin = localStorage.getItem(ADMIN_PIN_STORAGE_KEY);
@@ -838,7 +859,7 @@
             return true;
         }
 
-        // PIN Login Modal
+        // Modal Login PIN
         function openPinLoginModal() {
             document.getElementById('admin-pin-input').value = '';
             document.getElementById('pin-login-error').classList.add('hidden');
@@ -877,7 +898,7 @@
             showToast('Keluar dari Mode Admin. Kembali ke Mode Tamu.');
         }
 
-        // Change PIN Modal
+        // Modal Ubah PIN
         function openChangePinModal() {
             if (!ensureAdminAccess()) return;
             document.getElementById('old-pin-input').value = '';
@@ -926,11 +947,10 @@
             showToast('PIN Admin berhasil diperbarui.');
         }
 
-        // Chronological Sorting Helpers
+        // Helper Pengurutan Kronologis
         function getTimeMinutes(timeStr) {
             if (!timeStr) return 9999;
-            const cleaned = String(timeStr).trim().toUpperCase();
-            if (cleaned === '' || cleaned === 'TBD' || cleaned === '-') return 9999;
+            const cleaned = String(timeStr).trim();
             const match = cleaned.match(/^(\d{1,2})[:.](\d{2})$/);
             if (!match) return 9999;
             const hours = parseInt(match[1], 10);
@@ -973,7 +993,7 @@
             return m.homeScore !== null && m.awayScore !== null && m.homeScore !== '' && m.awayScore !== '';
         }
 
-        // Official Circular SVG Crest: Navy Gelap (#091322), Sky Blue (#7DD3FC), Emas (#F59E0B), Putih
+        // Emblem SVG Vektor Resmi Permanen Klub
         let crestUidCounter = 0;
         function getBeeBoldLogoHTML(sizeClass = "w-full h-full") {
             crestUidCounter++;
@@ -1052,14 +1072,23 @@
             if (footerLogo) footerLogo.innerHTML = getBeeBoldLogoHTML("w-full h-full");
         }
 
-        // LocalStorage Load & Save
+        // Penyimpanan Lokal (LocalStorage)
+        function sanitizeMatchRecord(m) {
+            return {
+                ...m,
+                league: (m.league || 'Lainnya').trim(),
+                home: normalizeTeamName(m.home),
+                away: normalizeTeamName(m.away)
+            };
+        }
+
         function loadData() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
                     const parsed = JSON.parse(saved);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        matches = parsed;
+                    if (Array.isArray(parsed)) {
+                        matches = parsed.map(sanitizeMatchRecord);
                         sortMatchesChronologically();
                         return;
                     }
@@ -1067,7 +1096,7 @@
             } catch (e) {
                 console.warn("Gagal membaca data dari localStorage:", e);
             }
-            matches = JSON.parse(JSON.stringify(INITIAL_MATCHES));
+            matches = JSON.parse(JSON.stringify(INITIAL_MATCHES)).map(sanitizeMatchRecord);
             sortMatchesChronologically();
             saveData();
         }
@@ -1081,7 +1110,7 @@
             }
         }
 
-        // Indonesian Date Formatter
+        // Format Tanggal Bahasa Indonesia
         function formatIndonesianDate(yyyyMmDd) {
             if (!yyyyMmDd) return '';
             const parts = yyyyMmDd.split('-').map(Number);
@@ -1096,7 +1125,7 @@
             return `${days[dateObj.getUTCDay()]}, ${d} ${months[m - 1]} ${y}`;
         }
 
-        // Add Match Modal (Admin Only)
+        // Tambah Jadwal Baru
         function toggleCustomLeagueInput() {
             const selectVal = document.getElementById('new-league-select').value;
             const wrapper = document.getElementById('custom-league-wrapper');
@@ -1115,11 +1144,13 @@
         function openAddMatchModal() {
             if (!ensureAdminAccess()) return;
             document.getElementById('add-match-form').reset();
-            document.getElementById('new-league-select').value = 'Liga Transisi';
+            document.getElementById('new-league-select').value = 'Transisi';
             toggleCustomLeagueInput();
-            document.getElementById('new-date').value = '2027-01-30';
+            document.getElementById('new-date').value = '2027-01-16';
             document.getElementById('new-time').value = '10:00';
             document.getElementById('new-venue-status').value = 'HOME';
+            document.getElementById('new-home-score').value = '';
+            document.getElementById('new-away-score').value = '';
             updateDatePreview();
             const modal = document.getElementById('add-match-modal');
             modal.classList.remove('hidden');
@@ -1152,14 +1183,21 @@
                 const venueStatus = document.getElementById('new-venue-status').value;
                 const rawOpponent = document.getElementById('new-opponent').value.trim().toUpperCase();
 
+                const rawHomeScore = document.getElementById('new-home-score').value;
+                const rawAwayScore = document.getElementById('new-away-score').value;
+
                 if (!league || !dateVal || !timeVal || !rawOpponent) {
-                    showToast('Lengkapi nama liga, tanggal, waktu kick-off, dan nama lawan.', true);
+                    showToast('Lengkapi nama kompetisi, tanggal, waktu kick-off, dan nama lawan.', true);
                     return;
                 }
 
                 const maxId = matches.reduce((max, m) => Math.max(max, Number(m.id) || 0), 0);
-                const homeTeam = venueStatus === 'AWAY' ? rawOpponent : 'BEE BOLD';
-                const awayTeam = venueStatus === 'AWAY' ? 'BEE BOLD' : rawOpponent;
+                const homeTeam = venueStatus === 'AWAY' ? normalizeTeamName(rawOpponent) : 'BEE BOLD SS';
+                const awayTeam = venueStatus === 'AWAY' ? 'BEE BOLD SS' : normalizeTeamName(rawOpponent);
+
+                const hasValidScore = rawHomeScore !== '' && rawAwayScore !== '';
+                const homeScore = hasValidScore ? parseInt(rawHomeScore, 10) : null;
+                const awayScore = hasValidScore ? parseInt(rawAwayScore, 10) : null;
 
                 const newMatch = {
                     id: maxId + 1,
@@ -1170,8 +1208,8 @@
                     time: timeVal,
                     home: homeTeam,
                     away: awayTeam,
-                    homeScore: null,
-                    awayScore: null,
+                    homeScore: homeScore,
+                    awayScore: awayScore,
                     isCustom: true,
                     note: 'Jadwal Tambahan'
                 };
@@ -1188,14 +1226,16 @@
             }
         }
 
-        // Delete Custom Match (Admin Only)
+        // Hapus Jadwal
         function openDeleteMatchModal(matchId) {
             if (!ensureAdminAccess()) return;
             const target = matches.find(m => m.id === matchId);
-            if (!target || !target.isCustom) return;
+            if (!target) return;
+            const homeName = normalizeTeamName(target.home);
+            const awayName = normalizeTeamName(target.away);
             document.getElementById('delete-match-id').value = matchId;
             document.getElementById('delete-match-text').textContent =
-                `Hapus jadwal tambahan "${target.home} vs ${target.away}" pada ${target.dayDate}?`;
+                `Hapus pertandingan "${homeName} vs ${awayName}" (${target.league} • ${target.dayDate}) dari daftar?`;
             const modal = document.getElementById('delete-match-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1207,27 +1247,27 @@
             modal.classList.remove('flex');
         }
 
-        function confirmDeleteCustomMatch() {
+        function confirmDeleteMatch() {
             if (!ensureAdminAccess()) return;
             const id = Number(document.getElementById('delete-match-id').value);
             matches = matches.filter(m => m.id !== id);
-            if (filters.league !== 'ALL' && !matches.some(m => m.league === filters.league)) {
+            if (filters.league !== 'ALL' && !matches.some(m => (m.league || 'Lainnya').trim() === filters.league)) {
                 filters.league = 'ALL';
             }
             saveData();
             closeDeleteMatchModal();
             renderAll();
             updateNextMatchBanner();
-            showToast('Jadwal tambahan berhasil dihapus.');
+            showToast('Jadwal pertandingan berhasil dihapus.');
         }
 
-        // Match Status Helper
+        // Status & Statistik Pertandingan
         function getMatchStatus(m) {
             if (isMatchCompleted(m)) {
                 const h = Number(m.homeScore);
                 const a = Number(m.awayScore);
-                const isBeeHome = m.home.toUpperCase().includes('BEE BOLD');
-                const isBeeAway = m.away.toUpperCase().includes('BEE BOLD');
+                const isBeeHome = isBeeBoldTeam(m.home);
+                const isBeeAway = isBeeBoldTeam(m.away);
 
                 if (h === a) return { code: 'DRAW', label: 'SERI', badgeClass: 'bg-[#F59E0B]/20 text-[#F59E0B] border-[#F59E0B]/40' };
                 if (isBeeHome) {
@@ -1243,10 +1283,9 @@
                 return { code: 'COMPLETED', label: 'SELESAI', badgeClass: 'bg-slate-700 text-slate-200 border-slate-600' };
             }
 
-            return { code: 'UPCOMING', label: 'AKAN DATANG', badgeClass: 'bg-[#7DD3FC]/15 text-[#7DD3FC] border-[#7DD3FC]/40' };
+            return { code: 'UPCOMING', label: 'BELUM DIMULAI', badgeClass: 'bg-[#7DD3FC]/15 text-[#7DD3FC] border-[#7DD3FC]/40' };
         }
 
-        // Hitung Statistik untuk Sekumpulan Pertandingan
         function calculateGroupStats(matchList) {
             let total = matchList.length;
             let played = 0, win = 0, draw = 0, loss = 0, gf = 0, ga = 0;
@@ -1256,8 +1295,8 @@
                     played++;
                     const h = Number(m.homeScore);
                     const a = Number(m.awayScore);
-                    const isBeeHome = m.home.toUpperCase().includes('BEE BOLD');
-                    const isBeeAway = m.away.toUpperCase().includes('BEE BOLD');
+                    const isBeeHome = isBeeBoldTeam(m.home);
+                    const isBeeAway = isBeeBoldTeam(m.away);
 
                     if (isBeeHome) {
                         gf += h;
@@ -1282,7 +1321,7 @@
             return { total, played, win, draw, loss, gf, ga, gd, gdFormatted, winRate };
         }
 
-        // Render Ringkasan Hasil Per Kompetisi (Per Liga + Total Keseluruhan)
+        // Render Ringkasan Hasil Per Kompetisi
         function renderLeagueSummaries() {
             const container = document.getElementById('league-summary-grid');
             const badgeEl = document.getElementById('league-summary-badge');
@@ -1333,7 +1372,7 @@
                     : (s.winRate >= 70 ? 'bg-gradient-to-r from-emerald-400 to-[#7DD3FC]' : 'bg-gradient-to-r from-[#F59E0B] to-[#7DD3FC]');
 
                 return `
-                <div onclick="setFilter('league', '${group.key.replace(/'/g, "\\'")}')" title="Klik untuk memfilter jadwal ${group.title}" class="cursor-pointer bg-[#0D1F3C]/95 hover:bg-[#12274D] border ${borderStyle} rounded-2xl p-4 sm:p-5 transition-all shadow-lg flex flex-col justify-between space-y-4">
+                <div onclick="setFilter('league', '${group.key.replace(/'/g, "\\'")}')" title="Klik untuk memfilter jadwal ${group.title}" class="cursor-pointer bg-[#0F1D33]/95 hover:bg-[#13284A] border ${borderStyle} rounded-2xl p-4 sm:p-5 transition-all shadow-lg flex flex-col justify-between space-y-4">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider border ${headerAccent}">
@@ -1343,26 +1382,26 @@
                         </div>
                         <div class="text-right">
                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#091322] border border-[#1B3563] text-xs font-extrabold ${s.played > 0 ? 'text-emerald-300' : 'text-[#7DD3FC]'}">
-                                ${s.played}/${s.total} Laga Selesai
+                                ${s.played}/${s.total} Selesai
                             </span>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-5 gap-1.5 bg-[#091322]/90 border border-[#1B3563] rounded-xl p-2.5 text-center">
                         <div>
-                            <div class="text-[10px] font-bold uppercase text-slate-400">Main</div>
+                            <div class="text-[10px] font-bold uppercase text-slate-400">Main (M)</div>
                             <div class="font-sport text-2xl text-white leading-tight mt-0.5">${s.played}</div>
                         </div>
                         <div>
-                            <div class="text-[10px] font-bold uppercase text-emerald-400">Menang</div>
+                            <div class="text-[10px] font-bold uppercase text-emerald-400">Menang (W)</div>
                             <div class="font-sport text-2xl text-emerald-400 leading-tight mt-0.5">${s.win}</div>
                         </div>
                         <div>
-                            <div class="text-[10px] font-bold uppercase text-[#F59E0B]">Seri</div>
+                            <div class="text-[10px] font-bold uppercase text-[#F59E0B]">Seri (D)</div>
                             <div class="font-sport text-2xl text-[#F59E0B] leading-tight mt-0.5">${s.draw}</div>
                         </div>
                         <div>
-                            <div class="text-[10px] font-bold uppercase text-rose-400">Kalah</div>
+                            <div class="text-[10px] font-bold uppercase text-rose-400">Kalah (L)</div>
                             <div class="font-sport text-2xl text-rose-400 leading-tight mt-0.5">${s.loss}</div>
                         </div>
                         <div class="border-l border-[#1B3563] pl-1">
@@ -1391,7 +1430,7 @@
             }).join('');
         }
 
-        // Render Dynamic League Filter Buttons
+        // Render Pill Filter Kompetisi
         function renderLeagueFilterPills() {
             const container = document.getElementById('league-filter-pills');
             const leagueNames = [];
@@ -1404,7 +1443,7 @@
                 filters.league = 'ALL';
             }
 
-            const allOptions = [{ key: 'ALL', label: 'Semua Liga' }, ...leagueNames.map(l => ({ key: l, label: l }))];
+            const allOptions = [{ key: 'ALL', label: 'Semua' }, ...leagueNames.map(l => ({ key: l, label: l }))];
 
             container.innerHTML = allOptions.map(opt => {
                 const active = filters.league === opt.key;
@@ -1415,7 +1454,7 @@
             }).join('');
         }
 
-        // Filter Logic
+        // Penyaringan Pertandingan
         function getFilteredMatchesWithNumber() {
             return matches
                 .map((m, chronologicalIndex) => ({
@@ -1426,8 +1465,8 @@
                     if (filters.league !== 'ALL' && (m.league || 'Lainnya').trim() !== filters.league) {
                         return false;
                     }
-                    if (filters.venue === 'HOME' && !m.home.toUpperCase().includes('BEE BOLD')) return false;
-                    if (filters.venue === 'AWAY' && !m.away.toUpperCase().includes('BEE BOLD')) return false;
+                    if (filters.venue === 'HOME' && !isBeeBoldTeam(m.home)) return false;
+                    if (filters.venue === 'AWAY' && !isBeeBoldTeam(m.away)) return false;
 
                     const status = getMatchStatus(m);
                     if (filters.status === 'UPCOMING' && status.code !== 'UPCOMING') return false;
@@ -1435,14 +1474,16 @@
 
                     if (filters.search.trim() !== '') {
                         const q = filters.search.toLowerCase();
-                        const hay = `${m.home} ${m.away} ${m.league} ${m.dayDate} np ${m.np}`.toLowerCase();
+                        const homeDisp = normalizeTeamName(m.home);
+                        const awayDisp = normalizeTeamName(m.away);
+                        const hay = `${homeDisp} ${awayDisp} ${m.home} ${m.away} ${m.league} ${m.dayDate} np ${m.np}`.toLowerCase();
                         if (!hay.includes(q)) return false;
                     }
                     return true;
                 });
         }
 
-        // Render Cards, Table & Summaries
+        // Render Kartu & Tabel
         function renderAll() {
             sortMatchesChronologically();
             renderLeagueSummaries();
@@ -1467,29 +1508,29 @@
 
             cardContainer.innerHTML = filteredItems.map(({ match: m, chronologicalNo }) => {
                 const status = getMatchStatus(m);
-                const isBeeHome = m.home.toUpperCase().includes('BEE BOLD');
-                const isBeeAway = m.away.toUpperCase().includes('BEE BOLD');
+                const homeName = normalizeTeamName(m.home);
+                const awayName = normalizeTeamName(m.away);
+                const isBeeHome = isBeeBoldTeam(homeName);
+                const isBeeAway = isBeeBoldTeam(awayName);
                 const isForsmi = m.league.toLowerCase() === 'forsmi';
                 const completed = isMatchCompleted(m);
                 const displayNp = m.np && m.np !== '-' ? `NP ${m.np}` : '';
-                const displayTime = m.time && m.time !== 'TBD' ? `${m.time} WIB` : 'Waktu TBD';
+                const displayTime = m.time ? `${m.time} WIB` : '-';
 
                 const homeCrest = isBeeHome
                     ? `<div class="w-12 h-12 mx-auto rounded-full p-0.5 bg-gradient-to-tr from-[#7DD3FC] to-[#F59E0B] shadow-md shadow-[#F59E0B]/20">${getBeeBoldLogoHTML("w-full h-full")}</div>`
-                    : `<div class="w-12 h-12 mx-auto rounded-full bg-[#091322] border border-[#1B3563] text-slate-300 flex items-center justify-center font-sport text-base tracking-wider">${m.home.substring(0, 3).toUpperCase()}</div>`;
+                    : `<div class="w-12 h-12 mx-auto rounded-full bg-[#091322] border border-[#1B3563] text-slate-300 flex items-center justify-center font-sport text-base tracking-wider">${homeName.substring(0, 3).toUpperCase()}</div>`;
 
                 const awayCrest = isBeeAway
                     ? `<div class="w-12 h-12 mx-auto rounded-full p-0.5 bg-gradient-to-tr from-[#7DD3FC] to-[#F59E0B] shadow-md shadow-[#F59E0B]/20">${getBeeBoldLogoHTML("w-full h-full")}</div>`
-                    : `<div class="w-12 h-12 mx-auto rounded-full bg-[#091322] border border-[#1B3563] text-slate-300 flex items-center justify-center font-sport text-base tracking-wider">${m.away.substring(0, 3).toUpperCase()}</div>`;
+                    : `<div class="w-12 h-12 mx-auto rounded-full bg-[#091322] border border-[#1B3563] text-slate-300 flex items-center justify-center font-sport text-base tracking-wider">${awayName.substring(0, 3).toUpperCase()}</div>`;
 
                 const adminCardControls = isAdminMode ? `
                     <div class="flex items-center gap-1.5 shrink-0">
-                        ${m.isCustom ? `
-                            <button onclick="openDeleteMatchModal(${m.id})" title="Hapus jadwal tambahan" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/35 text-xs font-bold transition-all">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                <span>Hapus</span>
-                            </button>
-                        ` : ''}
+                        <button onclick="openDeleteMatchModal(${m.id})" title="Hapus jadwal" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/35 text-xs font-bold transition-all">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>Hapus</span>
+                        </button>
                         <button onclick="openScoreModal(${m.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${completed ? 'bg-[#1B3563] hover:bg-[#244682] text-white' : 'bg-[#F59E0B]/15 hover:bg-[#F59E0B] text-[#F59E0B] hover:text-[#091322] border border-[#F59E0B]/40'}">
                             <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
                             <span>${completed ? 'Edit Skor' : 'Input Skor'}</span>
@@ -1503,7 +1544,7 @@
                 `;
 
                 return `
-                <article class="print-card group relative bg-[#0D1F3C]/95 hover:bg-[#12274D] border ${completed ? 'border-[#7DD3FC]/50' : 'border-[#1B3563] hover:border-[#F59E0B]/50'} rounded-2xl p-5 flex flex-col justify-between transition-all shadow-xl">
+                <article class="print-card group relative bg-[#0F1D33]/95 hover:bg-[#13284A] border ${completed ? 'border-[#7DD3FC]/50' : 'border-[#1B3563] hover:border-[#F59E0B]/50'} rounded-2xl p-5 flex flex-col justify-between transition-all shadow-xl">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3.5">
                             <div class="flex flex-wrap items-center gap-1.5">
@@ -1514,7 +1555,6 @@
                                     ${m.league}
                                 </span>
                                 ${displayNp ? `<span class="text-[11px] font-bold text-slate-300 bg-[#091322] px-2 py-0.5 rounded border border-[#1B3563]">${displayNp}</span>` : ''}
-                                ${m.isCustom ? `<span class="text-[10px] font-extrabold text-[#7DD3FC] bg-[#7DD3FC]/10 px-2 py-0.5 rounded border border-[#7DD3FC]/30">Tambahan</span>` : ''}
                             </div>
                             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border shrink-0 ${status.badgeClass}">
                                 ${status.label}
@@ -1526,7 +1566,7 @@
                                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#7DD3FC]"></i>
                                 ${m.dayDate}
                             </span>
-                            <span class="flex items-center gap-1 font-extrabold ${displayTime !== 'Waktu TBD' ? 'text-[#F59E0B]' : 'text-slate-400'}">
+                            <span class="flex items-center gap-1 font-extrabold text-[#F59E0B]">
                                 <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                                 ${displayTime}
                             </span>
@@ -1536,7 +1576,7 @@
                             <div class="col-span-4 text-center space-y-1.5">
                                 ${homeCrest}
                                 <div class="text-xs font-extrabold leading-tight ${isBeeHome ? 'text-[#F59E0B]' : 'text-slate-100'}">
-                                    ${m.home}
+                                    ${homeName}
                                 </div>
                                 <span class="inline-block text-[9px] uppercase tracking-widest text-[#7DD3FC]/80 font-bold">Home</span>
                             </div>
@@ -1558,7 +1598,7 @@
                             <div class="col-span-4 text-center space-y-1.5">
                                 ${awayCrest}
                                 <div class="text-xs font-extrabold leading-tight ${isBeeAway ? 'text-[#F59E0B]' : 'text-slate-100'}">
-                                    ${m.away}
+                                    ${awayName}
                                 </div>
                                 <span class="inline-block text-[9px] uppercase tracking-widest text-[#7DD3FC]/80 font-bold">Away</span>
                             </div>
@@ -1567,7 +1607,7 @@
 
                     <div class="pt-3 mt-3 border-t border-[#1B3563] flex items-center justify-between gap-2 no-print">
                         <span class="text-[11px] text-slate-400 truncate">
-                            ${m.note ? m.note : (isBeeHome ? 'Kandang (BEE BOLD Home)' : (isBeeAway ? 'Tandang (BEE BOLD Away)' : 'Jadwal Pertandingan'))}
+                            ${isBeeHome ? 'Kandang (BEE BOLD SS Home)' : (isBeeAway ? 'Tandang (BEE BOLD SS Away)' : 'Jadwal Pertandingan')}
                         </span>
                         ${adminCardControls}
                     </div>
@@ -1577,8 +1617,10 @@
 
             tableBody.innerHTML = filteredItems.map(({ match: m, chronologicalNo }) => {
                 const status = getMatchStatus(m);
-                const isBeeHome = m.home.toUpperCase().includes('BEE BOLD');
-                const isBeeAway = m.away.toUpperCase().includes('BEE BOLD');
+                const homeName = normalizeTeamName(m.home);
+                const awayName = normalizeTeamName(m.away);
+                const isBeeHome = isBeeBoldTeam(homeName);
+                const isBeeAway = isBeeBoldTeam(awayName);
                 const isForsmi = m.league.toLowerCase() === 'forsmi';
                 const completed = isMatchCompleted(m);
                 const miniCrest = `<span class="inline-block w-5 h-5 rounded-full overflow-hidden align-middle">${getBeeBoldLogoHTML("w-full h-full")}</span>`;
@@ -1589,11 +1631,9 @@
                             <button onclick="openScoreModal(${m.id})" class="px-3 py-1 rounded-lg bg-[#1B3563] hover:bg-[#F59E0B] text-white hover:text-[#091322] text-xs font-bold transition">
                                 ${completed ? 'Edit Skor' : 'Input Skor'}
                             </button>
-                            ${m.isCustom ? `
-                                <button onclick="openDeleteMatchModal(${m.id})" title="Hapus jadwal tambahan" class="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition">
-                                    Hapus
-                                </button>
-                            ` : ''}
+                            <button onclick="openDeleteMatchModal(${m.id})" title="Hapus jadwal" class="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition">
+                                Hapus
+                            </button>
                         </div>
                     </td>
                 ` : '';
@@ -1605,14 +1645,13 @@
                         <span class="px-2.5 py-0.5 rounded text-xs font-extrabold ${isForsmi ? 'bg-[#7DD3FC]/15 text-[#7DD3FC]' : 'bg-[#F59E0B]/15 text-[#F59E0B]'}">
                             ${m.league}
                         </span>
-                        ${m.isCustom ? `<span class="ml-1 text-[10px] font-bold text-[#7DD3FC]">(Tambahan)</span>` : ''}
                     </td>
                     <td class="py-3.5 px-4 font-medium text-slate-100 whitespace-nowrap">${m.dayDate}</td>
                     <td class="py-3.5 px-4 text-center font-bold text-slate-300">${m.np || '-'}</td>
-                    <td class="py-3.5 px-4 text-center font-bold text-[#F59E0B] whitespace-nowrap">${m.time || 'TBD'}</td>
+                    <td class="py-3.5 px-4 text-center font-bold text-[#F59E0B] whitespace-nowrap">${m.time} WIB</td>
                     <td class="py-3.5 px-4 text-right font-extrabold ${isBeeHome ? 'text-[#F59E0B]' : 'text-white'} whitespace-nowrap">
                         <span class="inline-flex items-center justify-end gap-2">
-                            <span>${m.home}</span>
+                            <span>${homeName}</span>
                             ${isBeeHome ? miniCrest : ''}
                         </span>
                     </td>
@@ -1625,7 +1664,7 @@
                     <td class="py-3.5 px-4 text-left font-extrabold ${isBeeAway ? 'text-[#F59E0B]' : 'text-white'} whitespace-nowrap">
                         <span class="inline-flex items-center gap-2">
                             ${isBeeAway ? miniCrest : ''}
-                            <span>${m.away}</span>
+                            <span>${awayName}</span>
                         </span>
                     </td>
                     <td class="py-3.5 px-4 text-center">
@@ -1641,7 +1680,7 @@
             lucide.createIcons();
         }
 
-        // Filter & View Handlers
+        // Pengaturan Filter & Mode Tampilan
         function setFilter(type, value) {
             filters[type] = value;
 
@@ -1688,20 +1727,20 @@
             }
         }
 
-        // Score Modal Logic (Admin Only)
+        // Modal Input / Edit Skor
         function openScoreModal(matchId) {
             if (!ensureAdminAccess()) return;
             const m = matches.find(item => item.id === matchId);
             if (!m) return;
 
             const displayNp = m.np && m.np !== '-' ? `• NP ${m.np}` : '';
-            const displayTime = m.time && m.time !== 'TBD' ? `${m.time} WIB` : 'Waktu TBD';
+            const displayTime = m.time ? `${m.time} WIB` : '-';
 
             document.getElementById('modal-match-id').value = m.id;
             document.getElementById('modal-league-badge').textContent = `${m.league} ${displayNp}`;
             document.getElementById('modal-match-date').textContent = `${m.dayDate} • ${displayTime}`;
-            document.getElementById('modal-home-name').textContent = m.home;
-            document.getElementById('modal-away-name').textContent = m.away;
+            document.getElementById('modal-home-name').textContent = normalizeTeamName(m.home);
+            document.getElementById('modal-away-name').textContent = normalizeTeamName(m.away);
             document.getElementById('modal-home-score').value = m.homeScore !== null ? m.homeScore : '';
             document.getElementById('modal-away-score').value = m.awayScore !== null ? m.awayScore : '';
 
@@ -1733,7 +1772,7 @@
             closeScoreModal();
             renderAll();
             updateNextMatchBanner();
-            showToast('Skor pertandingan & ringkasan liga diperbarui!');
+            showToast('Skor pertandingan & ringkasan kompetisi diperbarui!');
         }
 
         function clearSingleScore() {
@@ -1751,7 +1790,7 @@
             }
         }
 
-        // Reset All to 14 Default Matches (Admin Only)
+        // Reset ke 12 Jadwal Default
         function openResetModal() {
             if (!ensureAdminAccess()) return;
             const modal = document.getElementById('reset-modal');
@@ -1773,26 +1812,35 @@
             closeResetModal();
             renderAll();
             updateNextMatchBanner();
-            showToast('Data dikembalikan ke 14 jadwal resmi default.');
+            showToast('Data dikembalikan ke 12 jadwal resmi default.');
         }
 
-        // Next Match & Live Countdown
+        // Next Match & Hitung Mundur Real-Time
         let countdownInterval = null;
         function updateNextMatchBanner() {
             sortMatchesChronologically();
             const now = Date.now();
             const unplayed = matches.filter(m => !isMatchCompleted(m));
-            const unplayedWithTime = unplayed.filter(m => !Number.isNaN(getMatchTimestamp(m)));
 
-            const nextMatch = unplayedWithTime.find(m => getMatchTimestamp(m) > now)
-                || unplayedWithTime[0]
-                || unplayed[0]
-                || matches[0];
+            if (unplayed.length === 0) {
+                document.getElementById('next-match-title').innerHTML = `SELURUH LAGA SELESAI`;
+                document.getElementById('next-match-meta').innerHTML = `<span class="text-emerald-300 font-semibold">Semua jadwal pertandingan yang terdaftar telah memiliki hasil akhir.</span>`;
+                ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+                    document.getElementById(id).textContent = '00';
+                });
+                if (countdownInterval) clearInterval(countdownInterval);
+                return;
+            }
+
+            const upcomingFuture = unplayed.filter(m => !Number.isNaN(getMatchTimestamp(m)) && getMatchTimestamp(m) > now);
+            const nextMatch = upcomingFuture[0] || unplayed[0];
 
             const displayNp = nextMatch.np && nextMatch.np !== '-' ? `(NP ${nextMatch.np})` : '';
-            const displayTime = nextMatch.time && nextMatch.time !== 'TBD' ? `${nextMatch.time} WIB` : 'Waktu TBD';
+            const displayTime = nextMatch.time ? `${nextMatch.time} WIB` : '-';
+            const nextHome = normalizeTeamName(nextMatch.home);
+            const nextAway = normalizeTeamName(nextMatch.away);
 
-            document.getElementById('next-match-title').innerHTML = `${nextMatch.home} <span class="text-[#F59E0B] mx-1">VS</span> ${nextMatch.away}`;
+            document.getElementById('next-match-title').innerHTML = `${nextHome} <span class="text-[#F59E0B] mx-1">VS</span> ${nextAway}`;
             document.getElementById('next-match-meta').innerHTML = `
                 <span class="inline-flex items-center gap-1.5"><i data-lucide="trophy" class="w-4 h-4 text-[#F59E0B]"></i> ${nextMatch.league} ${displayNp}</span>
                 <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4 text-[#7DD3FC]"></i> ${nextMatch.dayDate}</span>
@@ -1805,18 +1853,16 @@
 
             function tick() {
                 if (Number.isNaN(targetTime)) {
-                    document.getElementById('cd-days').textContent = '--';
-                    document.getElementById('cd-hours').textContent = '--';
-                    document.getElementById('cd-mins').textContent = '--';
-                    document.getElementById('cd-secs').textContent = '--';
+                    ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+                        document.getElementById(id).textContent = '--';
+                    });
                     return;
                 }
                 const diff = targetTime - Date.now();
                 if (diff <= 0) {
-                    document.getElementById('cd-days').textContent = '00';
-                    document.getElementById('cd-hours').textContent = '00';
-                    document.getElementById('cd-mins').textContent = '00';
-                    document.getElementById('cd-secs').textContent = '00';
+                    ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+                        document.getElementById(id).textContent = '00';
+                    });
                     return;
                 }
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1833,7 +1879,7 @@
             countdownInterval = setInterval(tick, 1000);
         }
 
-        // Copy WhatsApp Schedule: ONLY upcoming/unplayed matches in chronological order
+        // Salin Jadwal WA (Khusus pertandingan yang belum dimulai)
         function copyWhatsAppSchedule() {
             sortMatchesChronologically();
             const upcomingMatches = matches.filter(m => !isMatchCompleted(m));
@@ -1844,15 +1890,18 @@
             }
 
             let text = `*JADWAL PERTANDINGAN TEAM BEE BOLD SS KU 2014 BANDUNG*\n`;
-            text += `_Jadwal Pertandingan Belum Dimulai_\n\n`;
+            text += `_Est. 2024 • Jadwal Pertandingan Belum Dimulai_\n\n`;
 
             upcomingMatches.forEach((m, idx) => {
-                const npStr = m.np && m.np !== '-' ? `NP ${m.np} | ` : '';
-                const timeStr = m.time && m.time !== 'TBD' ? `${m.time} WIB` : 'Waktu TBD';
+                const homeName = normalizeTeamName(m.home);
+                const awayName = normalizeTeamName(m.away);
+                const isBeeHome = isBeeBoldTeam(homeName);
+                const venueLabel = isBeeHome ? 'Home' : 'Away';
+                const npStr = m.np && m.np !== '-' ? `NP ${m.np} • ` : '';
 
                 text += `*${idx + 1}. [${m.league.toUpperCase()}]* ${m.dayDate}\n`;
-                text += `⏰ ${npStr}${timeStr}\n`;
-                text += `⚽ *${m.home}* vs *${m.away}*\n\n`;
+                text += `⏰ ${npStr}${m.time} WIB (${venueLabel})\n`;
+                text += `⚽ *${homeName}* vs *${awayName}*\n\n`;
             });
 
             text += `#BeeBoldSSKU2014 #BeeBoldSSBandung #BeBoldBeChampion`;
@@ -1872,14 +1921,14 @@
             document.body.removeChild(textarea);
         }
 
-        // Toast Notification
+        // Notifikasi Toast
         function showToast(message, isError = false) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-2xl border text-xs font-bold transition-all transform translate-y-2 opacity-0 ${
                 isError
                     ? 'bg-rose-950 border-rose-500/40 text-rose-200'
-                    : 'bg-[#0D1F3C] border-[#7DD3FC]/50 text-white'
+                    : 'bg-[#0F1D33] border-[#7DD3FC]/50 text-white'
             }`;
             toast.innerHTML = `
                 <span class="w-2 h-2 rounded-full ${isError ? 'bg-rose-400' : 'bg-[#F59E0B]'}"></span>
@@ -1897,7 +1946,7 @@
             }, 3200);
         }
 
-        // Init App
+        // Inisialisasi Aplikasi
         window.addEventListener('DOMContentLoaded', () => {
             renderBrandLogos();
             loadData();
